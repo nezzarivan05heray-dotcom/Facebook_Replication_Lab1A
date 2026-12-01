@@ -1,13 +1,13 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'screens/home_screen.dart';
-import 'screens/newsfeed_screen.dart';
 
-void main() => runApp(const RoblesFacebook());
+void main() {
+  runApp(const ConnectlyApp());
+}
 
-class RoblesFacebook extends StatelessWidget {
-  const RoblesFacebook({super.key});
+class ConnectlyApp extends StatelessWidget {
+  const ConnectlyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -18,12 +18,15 @@ class RoblesFacebook extends StatelessWidget {
       builder: (_, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Facebook Replication',
-          initialRoute: '/home',
-          routes: {
-            '/newsfeed': (context) => const NewsFeedScreen(),
-            '/home': (context) => const HomeScreen(),
-          },
+          title: 'Connectly',
+          theme: ThemeData(
+            useMaterial3: true,
+            scaffoldBackgroundColor: const Color(0xFFF2F4FA),
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: const Color(0xFF5B6CFF),
+            ),
+          ),
+          home: const HomeScreen(),
         );
       },
     );
