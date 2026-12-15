@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -18,6 +18,7 @@ class NewsFeedScreen extends StatelessWidget {
       'numLikes': 200,
       'date': 'November 23, 2026',
       'hasImage': true,
+      'imageUrl': 'assets/images/photo1.jpg',
     },
     {
       'userName': 'Alyssa Mendoza',
@@ -32,6 +33,7 @@ class NewsFeedScreen extends StatelessWidget {
       'numLikes': 154,
       'date': 'November 24, 2026',
       'hasImage': true,
+      'imageUrl': 'assets/images/photo2.jpg',
     },
     {
       'userName': 'Mika Santos',
@@ -46,6 +48,7 @@ class NewsFeedScreen extends StatelessWidget {
       'numLikes': 121,
       'date': 'November 26, 2026',
       'hasImage': true,
+      'imageUrl': 'assets/images/photo3.jpg',
     },
     {
       'userName': 'Bea Garcia',
@@ -60,6 +63,7 @@ class NewsFeedScreen extends StatelessWidget {
       'numLikes': 211,
       'date': 'November 28, 2026',
       'hasImage': true,
+      'imageUrl': 'assets/images/photo3.jpg',
     },
     {
       'userName': 'Trisha Flores',
@@ -74,6 +78,7 @@ class NewsFeedScreen extends StatelessWidget {
       'numLikes': 132,
       'date': 'November 30, 2026',
       'hasImage': true,
+      'imageUrl': 'assets/images/photo5.jpg',
     },
   ];
 
@@ -85,13 +90,17 @@ class NewsFeedScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         final post = posts[index];
 
-        return NewsfeedCard(
-          userName: post['userName'] as String,
-          postContent: post['postContent'] as String,
-          numLikes: post['numLikes'] as int,
-          date: post['date'] as String,
-          hasImage: post['hasImage'] as bool,
-        );
+     
+return PostCard(
+  userName: post['userName'] as String,
+  postContent: post['postContent'] as String,
+  numLikes: post['numLikes'] as int,
+  date: post['date'] as String,
+  hasImage: post['hasImage'] as bool,
+  imageUrl: post['imageUrl'] as String?,
+  imageIsAsset: true,
+);
+
       },
     );
   }

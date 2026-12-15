@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/notification.dart' as notification_widget;
+import '../widgets/custom_info.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -127,6 +127,17 @@ class NotificationScreen extends StatelessWidget {
     },
   ];
 
+
+  static const List<String> avatarImages = [
+    'assets/images/photo1.jpg',
+    'assets/images/photo2.jpg',
+    'assets/images/photo3.jpg',
+    'assets/images/photo4.jpg',
+    'assets/images/photo5.jpg',
+    'assets/images/photo6.jpg',
+  ];
+
+
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
@@ -136,13 +147,17 @@ class NotificationScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         final item = notifications[index];
 
-        return notification_widget.NotificationItem(
-          name: item['name']!,
-          post: item['post']!,
-          description: item['description']!,
-          time: item['time']!,
-          isRead: index > 5,
-        );
+        
+return CustomInfo(
+  name: item['name']!,
+  post: item['post']!,
+  description: item['description']!,
+  time: item['time']!,
+  isRead: index > 5,
+  avatarUrl: avatarImages[index % avatarImages.length],
+  avatarIsAsset: true,
+);
+
       },
     );
   }

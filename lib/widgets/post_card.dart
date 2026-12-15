@@ -4,16 +4,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsfeedCard extends StatelessWidget {
-  final String userName;
+class PostCard extends StatelessWidget {
+    final String userName;
   final String postContent;
   final String date;
   final int numLikes;
   final bool hasImage;
   final String? imageUrl;
   final String? avatarUrl;
+  final bool imageIsAsset;
+  final bool avatarIsAsset;
 
-  const NewsfeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -22,6 +24,8 @@ class NewsfeedCard extends StatelessWidget {
     this.hasImage = false,
     this.imageUrl,
     this.avatarUrl,
+    this.imageIsAsset = false,
+    this.avatarIsAsset = false,
   });
 
   @override
@@ -46,15 +50,30 @@ class NewsfeedCard extends StatelessWidget {
           // User profile
           Row(
             children: [
-              CircleAvatar(
-                radius: 22.r,
-                backgroundColor: fbLightPrimary,
-                backgroundImage:
-                    avatarUrl != null ? NetworkImage(avatarUrl!) : null,
-                child: avatarUrl == null
-                    ? const Icon(Icons.person, color: Colors.white)
-                    : null,
+             ClipOval(
+  child: SizedBox(
+    width: 44.r,
+    height: 44.r,
+    child: avatarUrl == null || avatarUrl!.isEmpty
+        ? Container(
+            color: fbLightPrimary,
+            child: const Icon(Icons.person, color: Colors.white),
+          )
+        : avatarIsAsset
+            ? Image.asset(
+                avatarUrl!,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) =>
+                    _avatarPlaceholder(),
+              )
+            : Image.network(
+                avatarUrl!,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) =>
+                    _avatarPlaceholder(),
               ),
+  ),
+),
               SizedBox(width: 10.w),
               Expanded(
                 child: Column(
@@ -87,23 +106,34 @@ class NewsfeedCard extends StatelessWidget {
             color: Colors.black,
           ),
 
+         
           // Post image or placeholder
           if (hasImage) ...[
             SizedBox(height: 12.h),
             ClipRRect(
               borderRadius: BorderRadius.circular(8.r),
-              child: imageUrl != null
-                  ? Image.network(
-                      imageUrl!,
-                      width: double.infinity,
-                      height: 200.h,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) =>
-                          _imagePlaceholder(),
-                    )
-                  : _imagePlaceholder(),
+              child: imageUrl == null || imageUrl!.isEmpty
+                  ? _imagePlaceholder()
+                  : imageIsAsset
+                      ? Image.asset(
+                          imageUrl!,
+                          width: double.infinity,
+                          height: 200.h,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) =>
+                              _imagePlaceholder(),
+                        )
+                      : Image.network(
+                          imageUrl!,
+                          width: double.infinity,
+                          height: 200.h,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) =>
+                              _imagePlaceholder(),
+                        ),
             ),
           ],
+
 
           SizedBox(height: 12.h),
 
@@ -177,6 +207,12 @@ class NewsfeedCard extends StatelessWidget {
     );
   }
 
+Widget _avatarPlaceholder() {
+  return Container(
+    color: fbLightPrimary,
+    child: const Icon(Icons.person, color: Colors.white),
+  );
+}
   Widget _imagePlaceholder() {
     return Container(
       width: double.infinity,

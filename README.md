@@ -88,3 +88,12 @@ I also implemented a dynamic AppBar title that changes depending on the selected
 One challenge I encountered was organizing multiple posts and notifications without repeating the same widget code. I addressed this by using lists and reusable widgets. Another challenge was connecting the navigation items to their corresponding screens. I solved this by using PageView and PageController.
 
 Through this activity, I learned how to use ListView.builder, ListView.separated, reusable widgets, and dynamic navigation in Flutter.
+## Lab Activity 3: discussion
+
+For this activity, I improved my Flutter social media application by creating a Profile Screen and adding reusable widgets. I created a CustomButton widget that supports OutlinedButton, TextButton, and ElevatedButton. I also renamed NewsfeedCard to PostCard and NotificationItem to CustomInfo to make the widget names more appropriate.
+
+The Profile Screen displays a cover photo, profile picture, name, follower and following counts, and Follow and Message buttons. I also added three tabs: Posts, About, and Photos. The Posts tab reuses the PostCard widget, the About tab displays information using the CustomInfo widget, and the Photos tab uses GridView.count to display images.
+
+One challenge I encountered was reusing existing widgets in different screens while keeping their original functionality. I solved this by modifying the widgets to support additional information and image options. Another challenge was displaying images correctly. I addressed this by supporting both asset and network images and adding fallback placeholders when images are missing or cannot load.
+
+Through this activity, I learned how to create reusable custom buttons, organize profile information using tabs, display photos using GridView, and reuse widgets across different screens. I also improved my understanding of Flutter layouts and widget integration.
